@@ -144,7 +144,7 @@ Channels are a way to send/recieve information. Yoiu can make a channel and ever
 
  
 
-```
+```go
 
 c := make(chan int)
 
@@ -156,7 +156,7 @@ This makes a channel named c which passes along int values.
 
  
 
-```
+```go
 
 c <- 5
 
@@ -174,7 +174,7 @@ Example Program using go routines and channels.
 
  
 
-```
+```go
 
 func boring(msg string, c chan string) {
 
@@ -234,7 +234,7 @@ This function returns a channel , while running the respective function
 
  
 
-```
+```go
 
  
 
@@ -282,7 +282,7 @@ We can use the generator pattern to communicate with different instances of a se
 
  
 
-```
+```go
 
 func main() {
 
@@ -306,8 +306,6 @@ func main() {
 
 ```
 
- 
-
 ### Multiplexing
 
  
@@ -320,7 +318,7 @@ We can have something called a _fan in_ function to let whosoever is ready to ta
 
  
 
-```
+```go
 
 func fanIn(input1, input2 <-chan string) <-chan string {
 
@@ -390,9 +388,7 @@ The select statement is a switch case, but every case is a communication via a c
 
  
 
-```
-
- 
+```go
 
 select {
 
@@ -430,7 +426,7 @@ Now using the patterns that we have right now, we can rewrite our original Fan I
 
  
 
-```
+```go
 
 func fanIn(input1, input2 <-chan string) <-chan string {
 
@@ -472,7 +468,7 @@ We can include a time out, if a channel  has no resposne for a while , we can do
 
  
 
-```
+```go
 
 func main() {
 
@@ -516,7 +512,7 @@ We can turn this around and tell the channel that we are tired of listening to h
 
  
 
-```
+```go
 
  
 
@@ -560,7 +556,7 @@ That is , we recieve on the quit channel.
 
  
 
-```
+```go
 
 quit := make(chan string)
 
@@ -572,17 +568,13 @@ quit := make(chan string)
 
     fmt.Printf("Joe says: %q\n", <-quit)
 
- 
-
- 
-
 ```
 
  
 
  
 
-```
+```go
 
 select {
 
@@ -599,9 +591,6 @@ select {
                 return
 
             }
-
- 
-
 ```
 
  
@@ -618,9 +607,7 @@ A sequential way to pass information by dividing a task into steps. We can achie
 
  
 
-```
-
- 
+```go
 
 func f(left, right chan int) {
 
@@ -655,8 +642,6 @@ func main() {
     fmt.Println(<-leftmost)
 
 }
-
- 
 
 ```
 
@@ -694,7 +679,7 @@ We get our search results by quering Web Search, Image Search, Youtube, Maps, Ne
 
 We simulate the search functoin.
 
-```
+```go
 
 var (
 
@@ -734,7 +719,7 @@ Testing the framework
 
  
 
-```
+```go
 
 func main() {
 
@@ -764,7 +749,7 @@ func main() {
 
  
 
-```
+```go
 
 func Google(query string) (results []Result) {
 
@@ -777,8 +762,6 @@ func Google(query string) (results []Result) {
     return
 
 }
-
- 
 
 ```
 
@@ -798,7 +781,7 @@ No locks, No condition variables. No callbacks.
 
  
 
-```
+```go
 
 func Google(query string) (results []Result) {
 
@@ -824,8 +807,6 @@ func Google(query string) (results []Result) {
 
 }
 
- 
-
 ```
 
  
@@ -840,7 +821,7 @@ Adding timeout. Don't wait for slow results.
 
  
 
-```
+```go
 
 c := make(chan Result)
 
@@ -874,8 +855,6 @@ c := make(chan Result)
 
     return
 
- 
-
 ```
 
  
@@ -888,7 +867,7 @@ Hence, we shoot the results to a bunch of replicas and return whatever comes alo
 
  
 
-```
+```go
 
 func First(query string, replicas ...Search) Result {
 
@@ -910,7 +889,7 @@ func First(query string, replicas ...Search) Result {
 
  
 
-```
+```go
 
 func main() {
 
@@ -930,9 +909,7 @@ func main() {
 
     fmt.Println(elapsed)
 
-}
-
- 
+} 
 
 ```
 
@@ -950,7 +927,7 @@ We can reduce tail latency by using replicated search servers.
 
  
 
-```
+```go
 
 c := make(chan Result)
 
@@ -984,9 +961,7 @@ c := make(chan Result)
 
  
 
- 
 
- 
 
 ```
 
