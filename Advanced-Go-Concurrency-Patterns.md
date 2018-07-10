@@ -9,12 +9,12 @@ Channels that don't have a buffer size are called Synchronized Channels.
 The write and read functions halt till they are resolved.
 For instance-
 when we apply a read from a channel :
-  ```
+  ```go
   <-channel
   ```
   The execution would not proceed beyond that line of code till the channel has a value to execute the read function.
 Similarly, in case of-
-```
+```go
 channel <- 4
 ```
   The execution halts till a reader removes the input.
@@ -27,7 +27,7 @@ The following problems occur commonly if Goroutines are used too cavalierly-
 
 #### Go Routines Dead Lock
 It is a state when none of the Go routines are able to proceed. i.e - they are waiting for the other ones to provide a means of completion.
-```
+```go
 func main() {
      c := make(chan int)
      c <- 42    // write to a channel
@@ -41,7 +41,7 @@ and the statement __val := <-c__ is never evaluated.
 #### Race conditions in GO
 A race condition is when two or more routines have access to the same resource, such as a variable or data structure and attempt to read and write to that resource without any regard to the other routines. This type of code can create the craziest and most random bugs you have ever seen. It usually takes a tremendous amount of logging and luck to find these types of bugs
 Race conditions arise if we fire two Go Routines without proper initiation.
-```
+```go
 import (
     "fmt"
     "sync"
@@ -69,7 +69,7 @@ So when the second Routine writes to _Counter_, it does so with the outdated val
 
 Fortunately, Go provision to detect Race conditions.
 It can be detected using the following code-
-```
+```shell
 go run -race file.go
 ```
 
@@ -82,7 +82,7 @@ These can be mitigated using proper usage of Select construct.
 
 ## Select Construct
 The core is Go's select statement: like a switch, but the decision is made based on the ability to communicate.
-```
+```go
 select {
 case xc <- x:
     // sent x on xc
@@ -93,7 +93,7 @@ case y := <-yc:
 Select statement holds execution till one of it's conditions is satisfied.
 This way all conditions can be checked simultaneously without being blocked at a statement.
 a default condition can also be added, if it is required to be executed if none of the conditions are satisfied. In that scenario, the select construct won't wait if none of the conditions are satisfied.
-```
+```go
 select {
 case xc <- x:
     // sent x on xc
@@ -113,7 +113,7 @@ Race conditions can also be resolved by proper implementation of channels select
 As noted above, using **_sleep_** in Go could possibly lead to rogue Goroutines. To avoid this we refrain from using sleep() at all.
 This is facilitated by the usage of **_Timeouts__**.
 **_Timeouts__** coupled with switch construct, provide an alternative to **_sleep_** in the following manner-
-```
+```go
 select {
     case <-time.After(1 * time.Second):
         fmt.Println("timeout 1")
