@@ -28,7 +28,7 @@ The following problems occur commonly if Goroutines are used too cavalierly-
 #### Go Routines Dead Lock
 It is a state when none of the Go routines are able to proceed. i.e - they are waiting for the other ones to provide a means of completion.
 ```go
-func main() {
+func main(){
      c := make(chan int)
      c <- 42    // write to a channel
      val := <-c // read from a channel
