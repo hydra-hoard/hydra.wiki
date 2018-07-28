@@ -6,7 +6,7 @@ The need for a DHT arose in Torrent Applications to find out where a certain fil
 
 ## Purpose
 
-The purpose of a distributed hash table especially in a peer to peer file sharing system is two fold.
+The purpose of a distributed hash table specially in a peer to peer file sharing system is two fold.
 
 1. To figure out the location of a certain file in this maze of nodes/machines.
 
