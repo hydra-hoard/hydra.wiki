@@ -1,5 +1,3 @@
-# Maintaining Persistance in the DHT 
-
 How many times have you implemented a tree or a graph in C++ to solve a tricky algorithmic problem ?
 
 Or how many time have you implemented a new data structure like an exciting _Segment Tree_ or a _Trie_ to brush up on those computer science skills ? I’m guessing quite a bit.
