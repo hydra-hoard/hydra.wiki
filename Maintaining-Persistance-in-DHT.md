@@ -228,7 +228,7 @@ func addToDHT(dht *structures.DHT, logObject *pb.LogNode) {
 }
 
 /*
-LoadDHT loads the DHT by replaying the tra nsaction Log entirely.
+LoadDHT loads the DHT by replaying the transaction Log entirely.
 It performs all the operations on the DHT that have occurred in the past, hence
 getting DHT to the same state as before the crash/shut down
 Arguments: None
@@ -270,3 +270,56 @@ In the Hydra application, the Distributed Hash Table appends to a log in such a 
 We shall talk about the second part of implementing a persistant data stucture i.e __periodic snapshotting__ in the future.
 
 __Note__: Watch this space for updates to the Hydra Persistance module.
+
+
+### Periodic Syncing Of DHT 
+
+After some time has passed, we want to flush the DHT to disk. This is useful as , we don't want to grow the log indefinitely. The log would have a lot of redundant information, and the recover process will take a longer time as the log size turn out to be very big. 
+
+Hence , to implement this periodic syncing of DHT to disk we do the following.
+
+1. After a fixed interval of time, say after one hour. 
+2. A **snapshot of the DHT** is taken and passed to a function.
+3. This function first **changes the log file pointer** to a new empty file, let's call it log-2. The previous log file was called log-1.
+4. It flushes the DHT to disk, in a file called dht-1 , and after successful flushing, **deletes** the log-1 file. And any previous dht files are deleted too.
+5. The next time this function is called a log-3 file and dht-2 file will be created and log-2 and dht-1 will be deleted.
+
+This process is carried on **indefinitely after a fixed time interval**. The naming scheme is such that the 
+
+
+- If the index of the dht file and the log file are equal , the dht file represents the DHT **after** processing that log file. 
+
+
+
+### Recovery From A Crash
+
+If the Hydra program crashes/shuts down. When it boots up again, the recovery subroutine is called. This recovery routine looks at the DHT and LOG files available and seeks to recreate the DHT at the instant _just before the crash_.
+
+It orders the log files and dht files in a sorted order as such. 
+
+log-1,
+log-2,
+log3,
+...
+
+and 
+
+dht-1,
+dht2,
+dht3,
+...
+
+
+Then according to our naming scheme , it finds out the DHT file with the highest index and loads that in memory. After loading it , it processes the log files **ahead** of it (with a higher index number). 
+
+So for example if we have lists of log files and dhts as such:
+
+1. **LOG**: log-1,log-2,log-3,log-4
+2. **DHT**. dht-1,dht-2,dht-3
+
+**Action**: It will load dht-3 in memory and play log-4 operations over it.
+
+If for some reason the file is corrupted, hydra shall look one step behind , i.e dht-2 . This process shall go backwards on each failure, and if all files are corrupted, an empty DHT is returned. 
+
+
+
