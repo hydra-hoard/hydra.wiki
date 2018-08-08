@@ -1,8 +1,12 @@
 ## Nomenclature
 
-**Peer** - A peer is a memeber in the Hydra Network. Each peer is a **seperate machine**. This peer has a unique **id**, and has two capabilities. __Downloading__ a dataset and __uploading__ to a dataset.
+#### **Peer**
+A peer is the most basic member in the Hydra Network. Each peer is a **seperate machine**. This peer has a unique **id**, and has two capabilities. 
+1. __Downloading__ a dataset
+2. __Uploading__ to a dataset.
 
-**Tracker** - A tracker is a peer that stores all the _information_ to download a dataset. This _information_ includes meta data on the files of the dataset and the location of peers which have these files. The tracker will give useful information like the current size of the dataset among other metrics specific to that dataset. A tracker is **replicated** around the Hydra Network, popularly known as the _multi tracker_ approach.
+####  **Tracker**
+A tracker is a peer that stores all the _information_ to download a dataset. This _information_ includes meta data on the files of the dataset and the location of peers which have these files. The tracker will give useful information like the current size of the dataset among other metrics specific to that dataset. A tracker is **replicated** around the Hydra Network, popularly known as the _multi tracker_ approach.
 
 
 ## Roadmap
@@ -72,8 +76,11 @@ The details have not been sketched out for this as yet.
 
 ### Training Models on this network
 
-Millions of our mobile phones have GPU's on them, a high majority of computers have GPU's on them. Recent advancements in distributed training have yielded massive benefits in training time. One can train the Imagenet in a matter of 4 minutes now (insert links here). Lot of people don't have access to a single GPU let alone 2084 used in the experiment mentioned above. But with the growing ubiquitousness of GPU's in our daily devices, there is an opportunity here.
-Imagine a system that collects and orders data in a structured way and at the same time provides a framework to train deep learning models in a highly scalable fashion. This is a virtuos cycle in the sense that you can only train once you have some points and these points are awarded by a system that rewards high quality data creation.
+Millions of our mobile phones have GPU's on them, a high majority of computers have GPU's on them. Recent advancements in distributed training have yielded massive benefits in training time. One can train the Imagenet in a matter of 4 minutes now [here](https://arxiv.org/abs/1807.11205) . 
+
+Lot of people don't have access to a single GPU let alone 2084 used in the experiment mentioned above. But with the growing ubiquitousness of GPU's in our daily devices, there is an opportunity here.
+
+Imagine a system that collects and orders data in a structured way and at the same time provides a framework to train deep learning models in a __highly scalable__ fashion. This is a virtuos cycle in the sense that you can only train once you have some points and these points are awarded by a system that rewards high quality data creation.
 
 ##### Roadmap for Training
 
