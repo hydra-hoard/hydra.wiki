@@ -1,5 +1,3 @@
-#       How Torrents Work
-
 Most of us must have used Torrents at some point of our lives. It's an amazing utility that allows one to download large files with relative ease.
 Often, the technology behind Torrents, gets overshadowed by the constant inquisition about the morality of it's usage.
 
