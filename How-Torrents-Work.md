@@ -107,5 +107,6 @@ To fix this Multi-Tracker Torrents were introduced.
 
 
 ### Multi-Tracker Torrents
-To tackle the aforementioned drawbacks of a single tracker, Multi-Tracker Torrents were devised. In this approach, every node in the network is equivalent. Trackers weren't special nodes anymore. Distributed Hash Table(DHT) were used to find and reach the Tracker to any Torrent. The torrent file now only contained the Hash of the Torrent, which would allow Peers to reach the Tracker using DHTs.
+To tackle the aforementioned drawbacks of a single tracker, Multi-Tracker Torrents were devised. In this approach, every node in the network is equivalent. Trackers weren't special nodes anymore. [Distributed Hash Tables (DHTs)](https://github.com/hydra-hoard/hydra/wiki/Distributed-Hash-Table-(DHT)-Algorithm) were used to find and reach the Tracker to any Torrent. The torrent file now only contained the Hash of the Torrent, which would allow Peers to reach the Tracker using DHTs.
 Consistency amongst the Trackers is a different story in itself.
+
