@@ -2,7 +2,7 @@
 
 Welcome to the Hydra Wiki!
 
-Hydra aims to be a __decentralised__ platform that enables the _sharing and building_ of __machine learning datasets__ .
+Hydra aims to be a __decentralised__ __p2p__ platform that enables the _sharing and building_ of __machine learning datasets__ .
 
 ## Motivation
 
