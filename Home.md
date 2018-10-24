@@ -6,7 +6,7 @@ Hydra aims to be a __decentralised__ __p2p__ platform that enables the _sharing 
 
 ## Motivation
 
-In a world , where getting data for your machine learning problem is one of the hardest tasks. This software enables the users to __share__ their _personal data_ to build a dataset. 
+In a world, where getting data for your machine learning problem is one of the hardest tasks, Hydra enables the users to __share__ their _personal data_ to build a dataset. 
 
 This will be done in a __secure__ , __efficient__ and __accurate__ way.
 
